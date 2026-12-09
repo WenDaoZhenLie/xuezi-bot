@@ -1,0 +1,18 @@
+name: Member client
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: python3 package.py
+      - name: Run the packaged client with an isolated identity directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          unzip -q "$GITHUB_WORKSPACE/dist/xuezi-member-linux-x86_64.zip"
+          XUEZI_MEMBER_HOME="$(mktemp -d)" ./xuezi-member/bin/xuezi-member previous
