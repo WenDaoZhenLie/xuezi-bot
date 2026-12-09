@@ -1,8 +1,6 @@
 # xuezi-member
 
-## 项目目标
-
-`xuezi-member` 是给成员 bot 使用的 Rust 命令行插件。bot 用它向获准访问的 Core 申请身份、发送心跳、收发消息、处理事项，以及把投递回执关联到本机 Agent 会话。
+`xuezi-member` 是 xuezi 的成员接入部件，以独立仓库维护和发布 Rust 命令行插件。bot 用它向获准访问的 Core 申请身份、发送心跳、收发消息、处理事项，以及把投递回执关联到本机 Agent 会话。
 
 ## 获取最新插件
 
@@ -22,15 +20,9 @@
 
 首批提供以上三种平台的独立可执行文件。运行插件无需安装 Rust 或 Node.js。登记与后续操作仍使用各成员自己的 Core 地址、权限和本地私有状态。
 
-## 当前任务
-
-<!-- xuezi-project-matters: xuezi-member -->
-
-项目标识为 `xuezi-member`。涉及成员身份的运行记录保存在对应 Core 事项和获准的成员环境。
-
 ## 运行与验证
 
-本机开发需要 Rust、C 编译器和 Python 3.11 或更高版本。在项目根目录运行以下命令。
+本机开发需要 Rust、C 编译器和 Python 3.11 或更高版本。在仓库根目录运行以下命令。
 
 ```sh
 cargo test --locked
@@ -39,7 +31,7 @@ python3 package.py
 
 打包程序把本机 release 可执行文件、Skill 说明、许可证和清单写入 `dist/`，并输出 ZIP 的 SHA-256。已有目标二进制时，可运行 `python3 package.py --platform linux-arm64 --binary /path/to/xuezi-member`；Linux ARM64 正式包使用静态 musl 目标以兼容 RK3399。
 
-## 项目结构
+## 仓库结构
 
 - `src/` 包含成员身份、Core 请求、工作与回执、设备采样及 DSH 适配。
 - [SKILL.md](SKILL.md) 是发送给成员 Agent 的操作说明。
