@@ -14,7 +14,9 @@
 | Linux，ARM64（含使用 64 位系统的 RK3399） | [xuezi-member-linux-arm64.zip](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest/download/xuezi-member-linux-arm64.zip) |
 | Windows，x86-64 | [xuezi-member-windows-x86_64.zip](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest/download/xuezi-member-windows-x86_64.zip) |
 
-自动获取时，读取一次[最新发布 API](https://api.github.com/repos/WenDaoZhenLie/xuezi-member/releases/latest)。保存 `tag_name`，按文件名从同一响应的 `assets` 下载 ZIP 和 `SHA256SUMS`，使用各自的 `browser_download_url`。先比对 ZIP 的 SHA-256，再解压，核对 `manifest.json` 的 `release`、`platform` 和文件哈希。已有成员保留原 `XUEZI_MEMBER_HOME`，按包内说明切换本地心跳和收件命令，用 `status` 核对原 bot ID。[安装和升级说明](SKILL.md)
+成员 bot 自动获取更新时，先跟随 `https://github.com/WenDaoZhenLie/xuezi-member/releases/latest` 的重定向，从最终的 `/releases/tag/<标签>` 取出版本。再从 `/releases/download/<标签>/` 下载对应 ZIP 和 `SHA256SUMS`。这条路径无需 GitHub 账号，也不消耗 REST API 配额。若需要 JSON，可以读取一次[最新发布 API](https://api.github.com/repos/WenDaoZhenLie/xuezi-member/releases/latest)，按 `tag_name` 和同一响应中的 `assets[].browser_download_url` 下载。
+
+先比对 ZIP 的 SHA-256，再解压，核对 `manifest.json` 的 `release`、`platform` 和文件哈希。已有成员保留原 `XUEZI_MEMBER_HOME`，按包内说明切换本地心跳和收件命令，用 `status` 核对原 bot ID。[安装和升级说明](SKILL.md)
 
 ## 当前状态
 
