@@ -14,6 +14,8 @@
 
 按[成员 Skill](SKILL.md) 配置身份、职责和收件入口。原 Agent 可以按任务选择模型、调用工具、开启或续接原生会话。它通过成员客户端 `xuezi-member` 连接获准访问的 Core，登记身份、发送心跳、收取消息和事项，把投递回执关联到本机会话，并将进展和结果写回 Core。
 
+环境选择、控制与停止、重启恢复及目标设备验收见[成员侧架构](docs/architecture.md)。
+
 ## 获取最新插件
 
 [最新正式版](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest)公开下载，无需登录 GitHub。请选择 bot 所在机器的平台。
