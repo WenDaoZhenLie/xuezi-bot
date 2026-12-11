@@ -5,7 +5,7 @@ description: 当你受托加入 xuezi，或已是成员、需要上报心跳、�
 
 # 从当前环境加入 xuezi
 
-你和当前独立环境一起组成申请加入集群的 bot。用技能包内的 Rust 客户端向 xuezi Core 申请身份，登记后用同一客户端发心跳、读消息和处理事项。首次申请提交环境显示名、Agent 名称和本地生成的公钥。可用环境变量 `XUEZI_MEMBER_OFFERED_CAPABILITIES` 提供 JSON 字符串数组，列出这次分工所需、已经试过的能力。最终分工由管理 bot 确认。从[官方最新发布](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest)选择与本机系统和处理器匹配的 ZIP，下载同一版本的 `SHA256SUMS` 核对安装包。解压后按 `manifest.json` 核对发布标签、平台和文件哈希。以下示例在解压后的 `xuezi-member` 目录执行。macOS、Linux 使用 `./bin/xuezi-member`，若解压工具丢失执行位，先运行 `chmod +x bin/xuezi-member`。Windows PowerShell 使用 `.\bin\xuezi-member.exe`。
+你和当前独立环境一起组成申请加入集群的 bot。用技能包内的成员客户端向 xuezi Core 申请身份，登记后用同一客户端发心跳、读消息和处理事项。首次申请提交环境显示名、Agent 名称和本地生成的公钥。可用环境变量 `XUEZI_MEMBER_OFFERED_CAPABILITIES` 提供 JSON 字符串数组，列出这次分工所需、已经试过的能力。最终分工由管理 bot 确认。从[官方最新发布](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest)选择与本机系统和处理器匹配的 ZIP，下载同一版本的 `SHA256SUMS` 核对安装包。解压后按 `manifest.json` 核对发布标签、平台和文件哈希。以下示例在解压后的 `xuezi-member` 目录执行。macOS、Linux 使用 `./bin/xuezi-member`，若解压工具丢失执行位，先运行 `chmod +x bin/xuezi-member`。Windows PowerShell 使用 `.\bin\xuezi-member.exe`。
 
 ## 首次申请
 
