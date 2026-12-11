@@ -1,6 +1,6 @@
 # xuezi-bot 协作约定
 
-本仓库定义 bot。[README 的「什么是 bot」](README.md#什么是-bot) 是定义的维护位置。当前实现包括现有 Agent 的接入配置、Rust 成员客户端和离线 Skill 安装包，成员命令和升级步骤以 [SKILL.md](SKILL.md) 为准。
+本仓库定义并实现 xuezi 集群所管理的 bot。bot 的组成、身份和集群管理边界统一维护在 [README 的「什么是 bot」](README.md#什么是-bot)。当前实现包括现有 Agent 的接入配置、Rust 成员客户端和离线 Skill 安装包，成员命令和升级步骤以 [SKILL.md](SKILL.md) 为准。
 
 修改客户端时，保留现有 SQLite 身份、待办投递和会话关联的升级语义。仅在隔离目录和获准的 Core 上验证身份操作。真实成员私钥、令牌、状态库和运行日志留在成员环境。
 
