@@ -1,6 +1,6 @@
 # xuezi-bot 协作约定
 
-本仓库定义并实现 xuezi 集群所管理的 bot。成员身份、职责和集群管理边界见 [README 的「什么是 bot」](README.md#什么是-bot)。成员侧设计与目标环境验收条件由[架构文档](docs/architecture.md)维护，成员命令和升级步骤以 [SKILL.md](SKILL.md) 为准。
+本仓库定义并实现 xuezi 集群所管理的 bot。成员身份、职责和集群管理边界见 [README 的「什么是 bot」](README.md#什么是-bot)。运行设计与目标环境验收条件见 [bot 架构](docs/architecture.md)，成员命令和升级步骤以 [SKILL.md](SKILL.md) 为准。
 
 修改客户端时，保留现有 SQLite 身份、待办投递和会话关联的升级语义。仅在隔离目录和获准的 Core 上验证身份操作。真实成员私钥、令牌、状态库和运行日志留在成员环境。
 
