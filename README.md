@@ -1,18 +1,20 @@
-# xuezi-member
+# xuezi-bot
 
-`xuezi-member` 是 xuezi 的成员接入部件，以独立仓库维护和发布 Rust 命令行插件。bot 用它向获准访问的 Core 申请身份、发送心跳、收发消息、处理事项，以及把投递回执关联到本机 Agent 会话。
+`xuezi-bot` 维护 xuezi 的 bot 实现。当前采用改造现有 Agent 的方式：在 bot 自己的环境里配置 Agent 的身份、职责和收件入口，沿用它的模型、工具和原生会话。具体配置见[成员 Skill](SKILL.md)。
+
+Rust 成员客户端 `xuezi-member` 负责连接获准访问的 Core，提供登记、心跳、消息、事项和投递回执命令。Agent 用它把事项关联到本机会话，并将进展和结果写回 Core。
 
 ## 获取最新插件
 
-[最新正式版](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest)公开下载，无需登录 GitHub。请选择 bot 所在机器的平台。
+[最新正式版](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest)公开下载，无需登录 GitHub。请选择 bot 所在机器的平台。
 
 | 平台 | 安装包 |
 | --- | --- |
-| macOS，Apple Silicon | [xuezi-member-macos-arm64.zip](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest/download/xuezi-member-macos-arm64.zip) |
-| Linux，ARM64（含使用 64 位系统的 RK3399） | [xuezi-member-linux-arm64.zip](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest/download/xuezi-member-linux-arm64.zip) |
-| Windows，x86-64 | [xuezi-member-windows-x86_64.zip](https://github.com/WenDaoZhenLie/xuezi-member/releases/latest/download/xuezi-member-windows-x86_64.zip) |
+| macOS，Apple Silicon | [xuezi-member-macos-arm64.zip](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest/download/xuezi-member-macos-arm64.zip) |
+| Linux，ARM64（含使用 64 位系统的 RK3399） | [xuezi-member-linux-arm64.zip](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest/download/xuezi-member-linux-arm64.zip) |
+| Windows，x86-64 | [xuezi-member-windows-x86_64.zip](https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest/download/xuezi-member-windows-x86_64.zip) |
 
-成员 bot 自动获取更新时，先跟随 `https://github.com/WenDaoZhenLie/xuezi-member/releases/latest` 的重定向，从最终的 `/releases/tag/<标签>` 取出版本。再从 `/releases/download/<标签>/` 下载对应 ZIP 和 `SHA256SUMS`。这条路径无需 GitHub 账号，也不消耗 REST API 配额。若需要 JSON，可以读取一次[最新发布 API](https://api.github.com/repos/WenDaoZhenLie/xuezi-member/releases/latest)，按 `tag_name` 和同一响应中的 `assets[].browser_download_url` 下载。
+成员 bot 自动获取更新时，先跟随 `https://github.com/WenDaoZhenLie/xuezi-bot/releases/latest` 的重定向，从最终的 `/releases/tag/<标签>` 取出版本。再从 `/releases/download/<标签>/` 下载对应 ZIP 和 `SHA256SUMS`。这条路径无需 GitHub 账号，也不消耗 REST API 配额。若需要 JSON，可以读取一次[最新发布 API](https://api.github.com/repos/WenDaoZhenLie/xuezi-bot/releases/latest)，按 `tag_name` 和同一响应中的 `assets[].browser_download_url` 下载。
 
 先比对 ZIP 的 SHA-256，再解压，核对 `manifest.json` 的 `release`、`platform` 和文件哈希。已有成员保留原 `XUEZI_MEMBER_HOME`，按包内说明切换本地心跳和收件命令，用 `status` 核对原 bot ID。[安装和升级说明](SKILL.md)
 

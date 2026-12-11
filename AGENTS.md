@@ -1,6 +1,6 @@
-# xuezi-member 协作约定
+# xuezi-bot 协作约定
 
-本仓库维护成员 bot 的 Rust 命令行插件和离线 Skill 安装包。先读 README.md 了解分发入口，成员命令和升级步骤以 SKILL.md 为准。
+本仓库维护 bot 的实现，包括现有 Agent 的接入配置、Rust 成员客户端和离线 Skill 安装包。先读 README.md 了解分发入口，成员命令和升级步骤以 SKILL.md 为准。
 
 修改客户端时，保留现有 SQLite 身份、待办投递和会话关联的升级语义。仅在隔离目录和获准的 Core 上验证身份操作。真实成员私钥、令牌、状态库和运行日志留在成员环境。
 

@@ -2,7 +2,7 @@
 name = "xuezi-member"
 version = "0.1.0"
 edition = "2024"
-repository = "https://github.com/WenDaoZhenLie/xuezi-member"
+repository = "https://github.com/WenDaoZhenLie/xuezi-bot"
 license-file = "LICENSE"
 
 [dependencies]
